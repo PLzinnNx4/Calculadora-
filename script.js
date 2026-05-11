@@ -1,21 +1,40 @@
-const tela = document.getElementById("tela");
+const numero = document.getElementById('numero');
+const aumentar = document.getElementById('aumentar');
+const diminuir = document.getElementById('diminuir');
+const resetar = document.getElementById('resetar');
 
-function adicionar(valor){
-  tela.value += valor;
-}
 
-function limparTela(){
-  tela.value = "";
-}
 
-function apagar(){
-  tela.value = tela.value.slice(0, -1);
-}
 
-function calcular(){
-  try{
-    tela.value = eval(tela.value);
-  }catch{
-    tela.value = "Erro";
-  }
+let count = 0;
+
+
+aumentar.addEventListener('click', () => {
+    count++;
+    numero.textContent = count;
+    verificarCor()
+})
+
+
+diminuir.addEventListener('click', () => {
+    count--;
+    numero.textContent = count;
+    verificarCor()
+})
+
+resetar.addEventListener('click', () => {
+    count = 0;
+    numero.textContent = count;
+    verificarCor()
+})
+
+
+function verificarCor(){
+    if(count > 0){
+        numero.style.color = '#4caf50';
+    }else if(count < 0) {
+        numero.style.color = '#e53935';
+    }else{
+        numero.style.color = 'white';
+    }
 }
